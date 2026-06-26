@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>music-engine playground</title>
+  </head>
+  <body>
+    <div id="app">
+      <main class="workspace">
+        <section class="transport-panel" aria-label="Transport">
+          <div class="brand-block">
+            <p class="eyebrow">music-engine</p>
+            <h1>Music Machine</h1>
+          </div>
+
+          <div class="transport-controls">
+            <button id="play-button" type="button">Play</button>
+            <button id="stop-button" type="button">Stop</button>
+          </div>
+
+          <div class="dial-grid">
+            <label class="dial-control" for="bpm-input">
+              <span>BPM</span>
+              <input id="bpm-input" type="range" min="60" max="190" value="132" />
+              <strong id="bpm-value">132</strong>
+            </label>
+            <label class="dial-control" for="master-input">
+              <span>Master</span>
+              <input id="master-input" type="range" min="0" max="1" step="0.01" value="0.85" />
+              <strong id="master-value">85%</strong>
+            </label>
+          </div>
+        </section>
+
+        <section class="machine-layout" aria-label="Music controls">
+          <section class="sequencer-panel" aria-label="Sequencer">
+            <div class="panel-heading">
+              <span>Drum Rack</span>
+              <div id="drum-step-numbers" class="step-number-strip"></div>
+            </div>
+            <div id="drum-rack" class="track-stack"></div>
+
+            <div class="panel-heading">
+              <span>Bassline</span>
+              <div id="melody-step-numbers" class="step-number-strip"></div>
+            </div>
+            <div id="melody-rack" class="track-stack"></div>
+          </section>
+
+          <aside class="control-panel" aria-label="Step editor">
+            <div class="panel-heading editor-heading">
+              <span>Step Editor</span>
+              <strong id="selected-title">Kick 1</strong>
+            </div>
+
+            <label class="toggle-line" for="selected-active">
+              <span>Active</span>
+              <input id="selected-active" type="checkbox" />
+            </label>
+
+            <label id="sound-field" class="field-control" for="sound-select">
+              <span>Sound</span>
+              <select id="sound-select"></select>
+            </label>
+
+            <label id="note-field" class="field-control" for="note-select">
+              <span>Note</span>
+              <select id="note-select"></select>
+            </label>
+
+            <label id="waveform-field" class="field-control" for="waveform-select">
+              <span>Tone</span>
+              <select id="waveform-select"></select>
+            </label>
+
+            <label class="field-control" for="repeat-select">
+              <span>Density</span>
+              <select id="repeat-select">
+                <option value="1">Single</option>
+                <option value="2">Double</option>
+                <option value="3">Triple</option>
+                <option value="4">Roll</option>
+              </select>
+            </label>
+
+            <label class="field-control" for="length-select">
+              <span>Length</span>
+              <select id="length-select">
+                <option value="0.5">Short</option>
+                <option value="1">Step</option>
+                <option value="2">Long</option>
+              </select>
+            </label>
+
+            <label class="dial-control" for="gain-input">
+              <span>Gain</span>
+              <input id="gain-input" type="range" min="0" max="1" step="0.01" />
+              <strong id="gain-value">0%</strong>
+            </label>
+
+            <label class="dial-control" for="pan-input">
+              <span>Pan</span>
+              <input id="pan-input" type="range" min="-1" max="1" step="0.01" />
+              <strong id="pan-value">0</strong>
+            </label>
+          </aside>
+        </section>
+
+        <section class="meter-panel" aria-label="Playback meter">
+          <div class="meter-header">
+            <span>Cycle</span>
+            <strong id="cycle-readout">0.00</strong>
+          </div>
+          <div class="cycle-meter" aria-hidden="true">
+            <div id="playhead" class="playhead"></div>
+            <div id="event-layer" class="event-layer"></div>
+          </div>
+          <ol id="event-log" class="event-log" aria-label="Scheduled events"></ol>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
